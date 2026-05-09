@@ -1,26 +1,160 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* ── OpenDyslexic font (chargée depuis CDN jsDelivr) ─────────────────────── */
+/* Doc : https://opendyslexic.org */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Variables CSS ────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream:       #fefae0;
+  --cream-dark:  #f5f0cc;
+  --sage:        #52b788;
+  --violet:      #7F77DD;
+  --ink:         #1a1a2e;
+  --ink-light:   #2d2d4e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: #e8e8f0;
+  font-family: 'Sora', sans-serif;
 }
+
+/* ── Zone de lecture adaptée dyslexie ────────────────────────────────────── */
+.dyslexic-zone {
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+  background: var(--cream);
+  color: #1a1a1a;
+  line-height: 2.2;
+  letter-spacing: 0.12em;
+  word-spacing: 0.35em;
+  font-size: 1.15rem;
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+/* ── Syllabes colorées ───────────────────────────────────────────────────── */
+.syl-a {
+  color: var(--sage);
+  font-weight: 700;
+}
+.syl-b {
+  color: var(--violet);
+  font-weight: 700;
+}
+
+/* ── Syllabe active (karaoké) ────────────────────────────────────────────── */
+.syl-active {
+  background: #ffd166;
+  border-radius: 4px;
+  padding: 0 2px;
+  transition: background 0.15s ease;
+}
+
+/* ── Upload zone ─────────────────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed rgba(127, 119, 221, 0.4);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  background: rgba(127, 119, 221, 0.04);
+}
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--violet);
+  background: rgba(127, 119, 221, 0.1);
+}
+
+/* ── Loading shimmer ─────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+/* ── Boutons ─────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--violet);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Sora', sans-serif;
+}
+.btn-primary:hover {
+  background: #6259c4;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(127,119,221,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: rgba(82, 183, 136, 0.15);
+  color: var(--sage);
+  border: 1px solid rgba(82, 183, 136, 0.3);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Sora', sans-serif;
+}
+.btn-secondary:hover {
+  background: rgba(82, 183, 136, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: #aaa;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Sora', sans-serif;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); color: #eee; }
